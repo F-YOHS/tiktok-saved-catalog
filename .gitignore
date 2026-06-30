@@ -1,0 +1,6 @@
+videos/
+work/
+gallery
+__pycache__/
+*.tmp
+*.log
