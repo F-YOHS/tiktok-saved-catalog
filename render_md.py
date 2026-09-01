@@ -6,22 +6,22 @@ cat = json.load(open(os.path.join(ROOT, "catalog.json")))
 
 def category(c):
     t = c["тема"]
-    if t.startswith("github-подборка"): return "🔥 Подборки опенсорс / GitHub-проектов"
-    if t.startswith("сайты"):           return "🌐 Полезные сайты и сервисы"
-    if t.startswith("PC"):              return "💻 PC-приложения"
-    if t.startswith("VPN"):             return "🔒 VPN / обход блокировок"
-    if "Claude" in t or t.startswith("AI"): return "🤖 AI / Claude Code"
-    return "📚 Прочее / обучение"
+    if t.startswith("github-подборка"): return "Подборки опенсорс / GitHub-проектов"
+    if t.startswith("сайты"):           return "Полезные сайты и сервисы"
+    if t.startswith("PC"):              return "PC-приложения"
+    if t.startswith("VPN"):             return "VPN / обход блокировок"
+    if "Claude" in t or t.startswith("AI"): return "AI / Claude Code"
+    return "Прочее / обучение"
 
-ORDER = ["🔥 Подборки опенсорс / GitHub-проектов","🌐 Полезные сайты и сервисы",
-         "🤖 AI / Claude Code","💻 PC-приложения","🔒 VPN / обход блокировок","📚 Прочее / обучение"]
+ORDER = ["Подборки опенсорс / GitHub-проектов","Полезные сайты и сервисы",
+         "AI / Claude Code","PC-приложения","VPN / обход блокировок","Прочее / обучение"]
 
 groups = {}
 for c in cat:
     groups.setdefault(category(c), []).append(c)
 
 out = []
-out.append("# 📥 Каталог сохранённых TikTok\n")
+out.append("# Каталог сохранённых TikTok\n")
 out.append(f"Разобрано **{len(cat)}** роликов "
            f"({sum(1 for c in cat if c['type']=='video')} видео + "
            f"{sum(1 for c in cat if c['type']=='photo')} photo-каруселей) · "

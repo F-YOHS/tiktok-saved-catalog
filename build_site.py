@@ -19,9 +19,9 @@ CATS = {  # код -> (метка, порядок)
  "video":"Видео-обзоры",
 }
 
-# META: ключ -> (описание, категория, прямая_ссылка|"" => github автоген если "owner/repo")
+# META: ключ -> (описание, категория, ссылка); пустая ссылка для "owner/repo" достраивается до github
 M = {
- # --- проекты недели (github_radar) ---
+ # проекты недели (github_radar)
  "Alishahtyari/free-claude-code":("Прокси для бесплатного доступа к Claude Code через Anthropic API","ai",""),
  "huggingface/ml-intern":("AI-агент ML-инженер: читает статьи, пишет и запускает код обучения моделей","ai",""),
  "ZAnzu/hackingtool":("Меню инструментов для пентеста: SQLmap, Nmap, фишинг, Wi-Fi-атаки","sec",""),
@@ -32,7 +32,7 @@ M = {
  "HKUDS/DeepTutor":("AI-репетитор: грузишь PDF → отвечает на вопросы и объясняет визуально","ai",""),
  "siddharthvadern/openscreen":("Опенсорс-запись экрана (альтернатива Screen Studio)","media",""),
  "google-ai-edge/LiteRT-LM":("Запуск LLM прямо на устройстве (Android/iOS/Windows/Linux/Mac)","ai",""),
- # --- Windows ---
+ # Windows
  "massgravel/Microsoft-Activation-Scripts":("Активация Windows и Office (HWID, KMS38), одной командой","win",""),
  "ChrisTitusTech/winutil":("PowerShell-утилита: деблоат, твики, установка софта в один клик","win",""),
  "AutoHotkey/AutoHotkey":("Скриптовый язык автоматизации Windows: макросы, ремап клавиш","win",""),
@@ -43,7 +43,7 @@ M = {
  "ntdevlabs/tiny11builder":("Скрипт: облегчённый ISO Windows 11 без bloatware и телеметрии","win",""),
  "super-productivity/super-productivity":("Таск-менеджер с таймером, трекингом, интеграцией Jira/GitHub","prod",""),
  "Flow-Launcher/Flow.Launcher":("Быстрый лаунчер приложений/файлов для Windows, 100+ плагинов","win",""),
- # --- Linux ---
+ # Linux
  "ohmyzsh/ohmyzsh":("Фреймворк конфигурации Zsh: темы, плагины, автодополнение","linux",""),
  "neovim/neovim":("Современный форк Vim с LSP и экосистемой плагинов","dev",""),
  "tmux/tmux":("Терминальный мультиплексор: панели, вкладки, сохранение сессий","linux",""),
@@ -54,7 +54,7 @@ M = {
  "linuxmint/timeshift":("Снимки системы и откат к прошлому состоянию (BTRFS/rsync)","linux",""),
  "Almamu/linux-wallpaperengine":("Анимированные обои из Wallpaper Engine на Linux","linux",""),
  "pwr-Solaar/Solaar":("Менеджер устройств Logitech на Linux (мыши, клавиатуры)","linux",""),
- # --- опенсорс #1 ---
+ # опенсорс #1
  "ajayyy/SponsorBlock":("Автопропуск спонсорских вставок в YouTube (краудсорс-метки)","web",""),
  "arkenfox/user.js":("Готовый user.js для максимальной приватности Firefox","sec",""),
  "brave/brave-browser":("Браузер на Chromium с блокировкой рекламы/трекеров, Tor-вкладки","web",""),
@@ -65,7 +65,7 @@ M = {
  "vial-kb/vial-gui":("Перепрошивка и настройка клавиатур QMK/VIA (раскладка, макросы)","dev",""),
  "cmus/cmus":("Минималистичный музыкальный плеер для терминала","media",""),
  "sxyazi/yazi":("Быстрый файловый менеджер для терминала на Rust","linux",""),
- # --- опенсорс #2 ---
+ # опенсорс #2
  "imputnet/helium":("Браузер на Chromium без Google и телеметрии, со встроенным uBlock Origin","web",""),
  "BetterDiscord/BetterDiscord":("Мод Discord: плагины и темы","prod",""),
  "nekename/OpenDeck":("Опенсорс-альтернатива Elgato Stream Deck","prod",""),
@@ -76,7 +76,7 @@ M = {
  "rzru/nightingale":("Превращает песни в MP3 + транскрипт текста через Whisper","media",""),
  "shiyu-coder/Kronos":("Опенсорс языковая модель для финансовых свечей (OHLCV)","ai",""),
  "SigNoz/signoz":("Self-hosted мониторинг: логи, метрики, трейсы (альт Datadog/New Relic)","self",""),
- # --- опенсорс #3 ---
+ # опенсорс #3
  "OISF/suricata":("Движок обнаружения и блокировки сетевых атак (IDS/IPS)","sec",""),
  "istio/istio":("Service mesh для Kubernetes: трафик и метрики между сервисами","dev",""),
  "DevToys-app/DevToys":("Десктоп-набор 30+ мини-инструментов разработчика (конвертеры, хеши)","dev",""),
@@ -87,7 +87,7 @@ M = {
  "smol-machines/smolvm":("CLI: лёгкие виртуалки c sub-second стартом, без Docker daemon","dev",""),
  "stablyai/orca":("Десктоп-оркестратор нескольких AI-агентов (Claude/Codex/OpenCode) + git worktrees","ai",""),
  "processone/ejabberd":("Масштабируемый сервер сообщений на Erlang (XMPP/MQTT/SIP)","self",""),
- # --- self-hosted ---
+ # self-hosted
  "mastodon/mastodon":("Своя соцсеть на своём сервере (как X, но без центра и модерации)","self",""),
  "TryGhost/Ghost":("Платформа блогов и платных рассылок (альт WordPress) + SEO","self",""),
  "pocketbase/pocketbase":("Backend в одном бинарнике: SQLite БД, файлы, auth и REST API","dev",""),
@@ -98,7 +98,7 @@ M = {
  "FreshRSS/FreshRSS":("Self-hosted RSS-агрегатор с Google Reader API","self",""),
  "netdata/netdata":("Мониторинг серверов в реальном времени: CPU, RAM, сеть, диски","self",""),
  "traefik/traefik":("Реверс-прокси с авто SSL (Let's Encrypt), находит контейнеры сам","dev",""),
- # --- находки / self-hosted ---
+ # находки / self-hosted
  "usememos/memos":("Минималистичный сервис заметок «в стиле твитов», self-hosted","self",""),
  "jellyfin/jellyfin":("Self-hosted медиасервер для фильмов и музыки (альт Plex, без подписки)","media",""),
  "Stirling-Tools/Stirling-PDF":("Self-hosted набор 50+ инструментов для PDF (OCR, сжатие, конвертация)","self",""),
@@ -109,7 +109,7 @@ M = {
  "mermaid-js/mermaid":("Диаграммы и схемы из текста прямо в Markdown","dev",""),
  "formbricks/formbricks":("Self-hosted формы и опросы (альт Typeform/Google Forms)","self",""),
  "home-assistant/core":("Self-hosted умный дом: все устройства в одном месте, локальный контроль","self",""),
- # --- 10 мощных ---
+ # 10 мощных
  "tauricresearch/tradingagents":("Фреймворк AI-агентов для торговли: аналитик, трейдер, риск-менеджер","ai",""),
  "heygen-ai/hyperframes":("Создание видео из HTML, рендер через headless Chrome + FFmpeg","ai",""),
  "harry0703/MoneyPrinterTurbo":("Генерация коротких видео по ключевому слову (сценарий, озвучка, субтитры)","ai",""),
@@ -119,7 +119,7 @@ M = {
  "addyosmani/agent-skills":("23 готовых скилла для AI-агентов разработки (спека → чеклисты → деплой)","ai",""),
  "nangohq/nango":("Платформа интеграций для продукта/агентов: 700+ API, OAuth, токены","dev",""),
  "mem0ai/mem0":("Библиотека долгосрочной памяти для AI-агентов (OpenAI/Anthropic и др.)","ai",""),
- # --- AI trending ---
+ # AI trending
  "choprateja/headroom":("Слой сжатия контекста для AI-агентов (MCP, local-first)","ai",""),
  "microsoft/markitdown":("Конвертер файлов (PDF/Word/Excel/YouTube) в Markdown для LLM","ai",""),
  "supermemoryai/supermemory":("Слой памяти для AI-агентов: хранит факты, обновляет устаревшее","ai",""),
@@ -129,7 +129,7 @@ M = {
  "mvanhorn/last30days-skill":("Скилл для AI: свежий поиск за 30 дней (Reddit, X, YouTube, HN)","ai",""),
  "EveryInc/compound-engineering-plugin":("Плагин для Claude Code/Cursor: скиллы полного цикла разработки","ai",""),
  "pbakaus/impeccable":("Скилл с 35 командами против шаблонного «AI-дизайна»","ai",""),
- # --- полезное ---
+ # полезное
  "rustdesk/rustdesk":("Опенсорс TeamViewer/AnyDesk на Rust, можно поднять свой сервер","dev",""),
  "koala73/worldmonitor":("Дашборд мировых событий в реальном времени с AI-сводками","web",""),
  "LizardByte/Sunshine":("Self-hosted стриминг игр на любое устройство (клиент Moonlight)","media",""),
@@ -139,50 +139,50 @@ M = {
  "bleachbit/bleachbit":("Очистка системы от мусора и приватности (CCleaner опенсорс)","prod",""),
  "RsyncProject/rsync":("Синхронизация и бэкап файлов: передаёт только изменённые части","dev",""),
  "agalwood/Motrix":("Менеджер загрузок: HTTP/FTP/BitTorrent/magnet, до 10 потоков","prod",""),
- # --- anime.prodd must-know ---
+ # anime.prodd must-know
  "public-apis/public-apis":("Огромная коллекция бесплатных публичных API для проектов","dev",""),
  "sindresorhus/awesome":("Легендарная коллекция awesome-листов по всем темам разработки","dev",""),
  "Chalarangelo/30-seconds-of-code":("Короткие готовые сниппеты JavaScript и Python","dev",""),
  "jlevy/the-art-of-command-line":("Глубокий гайд по работе с командной строкой","dev",""),
  "EbookFoundation/free-programming-books":("Огромная библиотека бесплатных книг по программированию","dev",""),
- # --- anime.prodd опасные ---
+ # anime.prodd опасные
  "Flipper-XFW/Xtreme-Firmware":("Кастомная прошивка Flipper Zero: RFID, NFC, радио-протоколы","sec",""),
  "sherlock-project/sherlock":("Поиск аккаунтов человека по нику на сотнях сайтов","sec",""),
  "hash3liZer/evilginx2":("Фреймворк тестирования фишинга и обхода 2FA (RedTeam)","sec",""),
  "peass-ng/PEASS-ng":("Аудит безопасности Linux: поиск повышения привилегий (pentest/CTF)","sec",""),
  "laramies/theHarvester":("OSINT: сбор email, доменов и поддоменов из открытых источников","sec",""),
- # --- anime.prodd AI ---
+ # anime.prodd AI
  "langflow-ai/langflow":("Визуальный конструктор AI-агентов, RAG и LLM-workflow → API","ai",""),
  "langgenius/dify":("Платформа разработки AI-приложений полного цикла (workflow, агенты, RAG)","ai",""),
  "microsoft/autogen":("Фреймворк мультиагентных AI-систем (агенты, инструменты, код)","ai",""),
  "google-gemini/gemini-cli":("AI-агент для терминала: доступ к ФС, командам, автоматизация","ai",""),
  "browser-use/browser-use":("Фреймворк: AI-агенты работают с сайтами через настоящий браузер","ai",""),
  "All-Hands-AI/OpenHands":("Опенсорс AI-разработчик: пишет код, чинит баги, создаёт PR","ai",""),
- # --- anime.prodd self-hosted ---
+ # anime.prodd self-hosted
  "immich-app/immich":("Self-hosted Google Photos: бэкап с телефона, распознавание лиц/объектов","self",""),
  "dani-garcia/vaultwarden":("Сервер Bitwarden на Rust: свой менеджер паролей","self",""),
  "paperless-ngx/paperless-ngx":("Управление документами: OCR, индексация, поиск по содержимому","self",""),
- # --- anime.prodd стартапы ---
+ # anime.prodd стартапы
  "supabase/supabase":("Опенсорс Firebase на Postgres: БД, auth, storage, edge-функции","dev",""),
  "AppFlowy-IO/AppFlowy":("Опенсорс Notion: документы, базы, задачи + AI в одном месте","prod",""),
  "calcom/cal.com":("Опенсорс Calendly: запись на встречи, интеграция с календарями","prod",""),
  "twentyhq/twenty":("Опенсорс CRM нового поколения (альтернатива Salesforce/HubSpot)","prod",""),
  "langfuse/langfuse":("Наблюдаемость LLM-приложений: трейсинг запросов, качество, стоимость","ai",""),
  "coollabsio/coolify":("Self-hosted Vercel/Heroku: деплой приложений и БД на свои серверы","self",""),
- # --- mike.mozg ---
+ # mike.mozg
  "byoungd/English-level-up-tips":("Структурный гайд по изучению английского для AI-инструментов","dev",""),
  "p-e-w/heretic":("Убирает цензуру/ограничения с локальных моделей автоматически","ai",""),
  "mukul975/anthropic-cybersecurity-skills":("AI-агент по кибербезу: 754 навыка (MITRE ATT&CK, NIST), форензика","sec",""),
  "hardikpandya/stop-slop":("Скилл-файл для Claude: убирает AI-паттерны и шаблонные фразы","ai",""),
  "uin1104/understand-anything":("Скилл: объясняет чужой код через интерактивный граф (Claude/Cursor/Copilot)","ai",""),
- # --- jinuuw (PC apps, прямые ссылки) ---
+ # jinuuw (PC apps, прямые ссылки)
  "File Pilot":("Современный быстрый файловый менеджер для Windows","win","https://filepilot.tech"),
  "Lossless Cut":("Быстрая нарезка видео без перекодирования","media","https://github.com/mifi/lossless-cut"),
  "Flow Launcher":("Spotlight-лаунчер для Windows с плагинами","win","https://github.com/Flow-Launcher/Flow.Launcher"),
  "Helium":("Браузер на Chromium со встроенным адблоком","web","https://github.com/imputnet/helium"),
  "LocalSend":("AirDrop для Windows ↔ телефон: передача файлов по сети","prod","https://github.com/localsend/localsend"),
  "Windhawk":("Моддинг и кастомизация Windows","win","https://github.com/ramensoftware/windhawk"),
- # --- oceanemin (сайты) ---
+ # oceanemin (сайты)
  "GeoSpy":("AI определяет место по фотографии (архитектура, окружение)","sec","https://geospy.ai"),
  "Shodan":("Поисковик устройств, подключённых к интернету (камеры, серверы, IoT)","sec","https://www.shodan.io"),
  "FlightRadar24":("Отслеживание самолётов в реальном времени","web","https://www.flightradar24.com"),
@@ -193,13 +193,13 @@ M = {
  "NUKEMAP/Nuclear Secrecy":("Моделирует радиус и последствия ядерного взрыва на карте","web","https://nuclearsecrecy.com/nukemap/"),
  "Zoom Earth":("Спутниковые снимки Земли почти в реальном времени (погода, пожары, штормы)","web","https://zoom.earth"),
  "CreepJS":("Показывает твой цифровой отпечаток браузера (трекинг без cookies)","sec","https://abrahamjuliot.github.io/creepjs/"),
- # --- omelnickiy (Claude скиллы) ---
+ # omelnickiy (Claude скиллы)
  "Grill-Me":("Claude-скилл: интервьюирует тебя 10-15 вопросов перед задачей","ai",""),
  "Humanizer":("Claude-скилл: убирает AI-тон, длинные тире, роботизированность текста","ai",""),
  "Fact-Checker":("Claude-скилл: проверяет каждый факт перед выдачей ответа","ai",""),
  "MCP-Builder":("Claude-скилл: создаёт MCP-серверы для подключения инструментов","ai",""),
  "Prompt-Master":("Claude-скилл: реструктурирует сумбурные промпты по правилам","ai",""),
- # --- видео-проекты (mastertrapaholic / прочие) ---
+ # видео-проекты (mastertrapaholic / прочие)
  "Cobalt":("Скачивание медиа с разных платформ, чистый интерфейс","media","https://github.com/imputnet/cobalt"),
  "Screenity":("Опенсорс-запись экрана прямо в браузере","media","https://github.com/alyssaxuu/screenity"),
  "Squoosh":("Сжатие изображений в браузере (Google)","dev","https://github.com/GoogleChromeLabs/squoosh"),
@@ -276,8 +276,7 @@ for d in DATA:
     deduped.append(d)
 DATA = deduped
 
-# fallback: ролики без вычлененных проектов (новые авто-добавленные или видео-обзоры)
-# показываем карточкой-роликом, чтобы они появлялись в каталоге сами, без ручного разбора
+# Ролики без разобранных проектов показываем карточкой, чтобы не пропали из каталога
 def theme_cat(t):
     if t.startswith("github"): return "dev"
     if t.startswith("сайты"): return "web"

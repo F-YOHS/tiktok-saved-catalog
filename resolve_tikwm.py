@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 VID = os.path.join(ROOT, "videos")
 os.makedirs(VID, exist_ok=True)
 
-# id уже скачанных yt-dlp видео — чтобы не дублировать
+# id уже скачанных yt-dlp видео - чтобы не дублировать
 have = set()
 for f in glob.glob(os.path.join(VID, "*.mp4")):
     m = re.search(r"__(\d+)\.mp4$", f)

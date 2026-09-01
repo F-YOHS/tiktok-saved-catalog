@@ -27,7 +27,7 @@ after=$(wc -l < urls.txt 2>/dev/null || echo 0)
 log "ссылок: было $before, стало $after (новых: $((after-before)))"
 
 ran=0
-# 2) если появились новые ссылки — резолвим + качаем (нужен интернет)
+# 2) если появились новые ссылки - резолвим + качаем (нужен интернет)
 if [ "$after" -gt "$before" ]; then
   if ping -c1 -W2 1.1.1.1 >/dev/null 2>&1; then
     log "скачивание новых (tikwm)…"
@@ -38,7 +38,7 @@ if [ "$after" -gt "$before" ]; then
   fi
 fi
 
-# 3) обработать всё, что ещё не обработано (видео + gallery) — локально, офлайн
+# 3) обработать всё, что ещё не обработано (видео + gallery) - локально, офлайн
 newfiles=$(ls videos/*.mp4 gallery/*.mp4 gallery/*.mov 2>/dev/null | wc -l)
 done_cnt=$(ls -d work/*/.done 2>/dev/null | wc -l)
 if [ "$newfiles" -ne "$done_cnt" ]; then

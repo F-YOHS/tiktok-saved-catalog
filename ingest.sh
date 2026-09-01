@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-# TikTok content-analysis ingest pipeline.
-# Stage 1 (this script): get videos -> per-video folder with audio transcript + sampled frames.
-# Stage 2 (Claude): read frames + transcript, write summary into catalog.
+# Первый этап пайплайна: из ссылок и локальных видео собирает по папке на ролик
+# с расшифровкой звука и кадрами. Разбор кадров и сборка каталога идут дальше,
+# в build_catalog.py.
 #
-# Usage:
-#   ./ingest.sh urls      # download every URL in urls.txt, then process
-#   ./ingest.sh gallery   # process every mp4 already in gallery/
-#   ./ingest.sh all       # both
-#   WHISPER_MODEL=medium ./ingest.sh all   # override model (default: small)
+# Режимы:
+#   ./ingest.sh urls      скачать всё из urls.txt и обработать
+#   ./ingest.sh gallery   обработать mp4, уже лежащие в gallery/
+#   ./ingest.sh all       и то, и другое
+#
+# Модель распознавания переопределяется переменной: WHISPER_MODEL=medium ./ingest.sh all
 set -euo pipefail
 cd "$(dirname "$0")"
 
 WHISPER_MODEL="${WHISPER_MODEL:-small}"
-FRAMES_PER_VID="${FRAMES_PER_VID:-6}"   # evenly-spaced frames Claude will read
+FRAMES_PER_VID="${FRAMES_PER_VID:-6}"   # равномерные кадры для распознавания текста
 PATH="$HOME/.local/bin:$PATH"
 
 log(){ printf '\033[36m[ingest]\033[0m %s\n' "$*"; }
 
 download_urls(){
-  [ -s urls.txt ] || { log "urls.txt empty — paste TikTok links there first"; return 0; }
+  [ -s urls.txt ] || { log "urls.txt пуст, добавьте туда ссылки"; return 0; }
   log "downloading URLs -> videos/"
-  # -j metadata embedded; keep caption/uploader in .info.json
+  # -j сохраняет подпись и автора в .info.json
   yt-dlp -i --no-warnings \
     -o 'videos/%(uploader)s__%(id)s.%(ext)s' \
     --write-info-json --no-write-playlist-metafiles \
@@ -64,7 +65,7 @@ process_one(){
     echo "(no audio track)" > "$work/transcript.txt"
   fi
 
-  # sample frames for Claude to read (on-screen text + visuals)
+  # кадры для OCR: текст на экране и слайды
   local dur
   dur="$(ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$vid" 2>/dev/null | cut -d. -f1)"
   [ -z "${dur:-}" ] && dur=0
@@ -92,7 +93,7 @@ run(){
   if [ "$mode" = gallery ] || [ "$mode" = all ]; then
     for v in gallery/*.mp4 gallery/*.mov gallery/*.webm; do [ -e "$v" ] && process_one "$v" gallery; done
   fi
-  log "DONE. Per-video folders in work/ — tell Claude to read them."
+  log "Готово. Папки роликов лежат в work/"
 }
 
 run "${1:-all}"
